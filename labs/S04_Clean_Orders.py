@@ -25,6 +25,13 @@ raw_inf.printSchema()   # which columns are string?
 
 # COMMAND ----------
 
+from pyspark.sql import functions as F
+
+raw_inf.select(
+    F.try_to_timestamp(F.col("order_ts"), F.lit("yyyy-MM-dd HH:mm:ss")).alias("order_ts_custom")).show()
+
+# COMMAND ----------
+
 # MAGIC %md
 # MAGIC ## Part C. Read with an explicit schema
 
